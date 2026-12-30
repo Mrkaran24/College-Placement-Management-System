@@ -20,7 +20,7 @@ public class UserDAO {
                        student_id,
                        username,
                        password_hash,
-                       user_role,
+                       role,
                        is_active
                 FROM CPMS_USERS
                 WHERE username = ?
@@ -56,7 +56,7 @@ public class UserDAO {
                             result.getString("password_hash");
 
                     String userRole =
-                            result.getString("user_role");
+                            result.getString("role");
 
                     boolean active =
                             "Y".equals(

@@ -18,7 +18,7 @@ public class StudentDAO {
 
         String sql = """
                 INSERT INTO STUDENTS
-                (name, email, phone, course, cgpa, skills, resume_path)
+                (full_name, email, phone, course, cgpa, skills, resume_path)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
 
@@ -43,7 +43,7 @@ public class StudentDAO {
         List<Student> students = new ArrayList<>();
 
         String sql = """
-                SELECT student_id, name, email, phone,
+                SELECT student_id, full_name, email, phone,
                        course, cgpa, skills, resume_path
                 FROM STUDENTS
                 ORDER BY student_id
@@ -57,7 +57,7 @@ public class StudentDAO {
 
                 Student student = new Student(
                         rs.getInt("student_id"),
-                        rs.getString("name"),
+                        rs.getString("full_name"),
                         rs.getString("email"),
                         rs.getString("phone"),
                         rs.getString("course"),
@@ -78,7 +78,7 @@ public class StudentDAO {
 
         String sql = """
                 UPDATE STUDENTS
-                SET name = ?,
+                SET full_name = ?,
                     email = ?,
                     phone = ?,
                     course = ?,
@@ -128,10 +128,10 @@ public class StudentDAO {
         List<Student> students = new ArrayList<>();
 
         String sql = """
-                SELECT student_id, name, email, phone,
+                SELECT student_id, full_name, email, phone,
                        course, cgpa, skills, resume_path
                 FROM STUDENTS
-                WHERE LOWER(name) LIKE LOWER(?)
+                WHERE LOWER(full_name) LIKE LOWER(?)
                 ORDER BY student_id
                 """;
 
@@ -146,7 +146,7 @@ public class StudentDAO {
 
                     students.add(new Student(
                             rs.getInt("student_id"),
-                            rs.getString("name"),
+                            rs.getString("full_name"),
                             rs.getString("email"),
                             rs.getString("phone"),
                             rs.getString("course"),

@@ -68,6 +68,7 @@ public class DashboardFrame extends JFrame {
 
         JLabel welcomeLabel = new JLabel(
                 "Welcome, " + user.getUsername());
+
         welcomeLabel.setForeground(MUTED);
         welcomeLabel.setFont(new Font("Arial", Font.PLAIN, 14));
 
@@ -80,6 +81,7 @@ public class DashboardFrame extends JFrame {
         JLabel roleLabel = new JLabel(
                 "ROLE: " + user.getUserRole(),
                 SwingConstants.RIGHT);
+
         roleLabel.setForeground(WHITE);
         roleLabel.setFont(new Font("Arial", Font.BOLD, 13));
 
@@ -108,6 +110,7 @@ public class DashboardFrame extends JFrame {
 
         JLabel sectionSubtitle = new JLabel(
                 "Select a module to continue.");
+
         sectionSubtitle.setForeground(MUTED);
         sectionSubtitle.setFont(new Font("Arial", Font.PLAIN, 14));
 
@@ -134,6 +137,7 @@ public class DashboardFrame extends JFrame {
 
         JLabel footerLabel = new JLabel(
                 "College Placement Management System");
+
         footerLabel.setForeground(MUTED);
         footerLabel.setFont(new Font("Arial", Font.PLAIN, 12));
 
@@ -150,6 +154,7 @@ public class DashboardFrame extends JFrame {
         logoutButton.addActionListener(e -> logout());
     }
 
+    // DASHBOARD HEADING
     private String getDashboardHeading() {
 
         switch (user.getUserRole()) {
@@ -168,6 +173,7 @@ public class DashboardFrame extends JFrame {
         }
     }
 
+    // ROLE-BASED MODULES
     private void addRoleModules(JPanel panel) {
 
         switch (user.getUserRole()) {
@@ -247,6 +253,7 @@ public class DashboardFrame extends JFrame {
         }
     }
 
+    // CREATE MODULE CARD AND CONNECT ITS BUTTON
     private void addModule(
             JPanel panel, String moduleName, String description) {
 
@@ -263,6 +270,7 @@ public class DashboardFrame extends JFrame {
 
         JLabel descriptionLabel = new JLabel(
                 "<html>" + description + "</html>");
+
         descriptionLabel.setForeground(MUTED);
         descriptionLabel.setFont(new Font("Arial", Font.PLAIN, 13));
 
@@ -285,6 +293,20 @@ public class DashboardFrame extends JFrame {
 
                 StudentManagementFrame frame =
                         new StudentManagementFrame(user);
+
+                frame.setVisible(true);
+
+            } else if ("Company Management".equals(moduleName)) {
+
+                CompanyManagementFrame frame =
+                        new CompanyManagementFrame(user);
+
+                frame.setVisible(true);
+
+            } else if ("Job Management".equals(moduleName)) {
+
+                JobManagementFrame frame =
+                        new JobManagementFrame(user);
 
                 frame.setVisible(true);
 
